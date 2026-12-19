@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cámara de Sorteos 3D</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' app:; script-src 'self' app: 'sha256-jJUl5lS7sc2r/RkvcwuP7TuJ69GdxC0scrAc6fzAzuQ='; style-src 'self' 'unsafe-inline' app:; img-src 'self' app: data: blob:; worker-src 'self' app: blob:; connect-src 'self' app:">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{ "imports": {
+  "three": "/node_modules/three/build/three.module.js",
+  "three/addons/": "/node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div class="shell">
+  <nav class="rail">
+    <div class="brand"><span class="brand-mark"></span><span>Cámara<br>de Sorteos</span></div>
+    <button data-view="sorteo" class="on">Sorteo 3D</button>
+    <button data-view="historico">Histórico</button>
+    <button data-view="analisis">Análisis</button>
+    <button data-view="explorador">Bucle de situaciones</button>
+    <button data-view="calib">Calibración con video</button>
+    <button data-view="prediccion">Predicción</button>
+    <button data-view="casos">Casos guardados</button>
+    <button data-view="backtest">Backtesting</button>
+    <button data-view="agente">Agente IA</button>
+    <button data-view="config">Configuración</button>
+    <div class="rail-foot" id="railFoot"></div>
+  </nav>
+  <div class="main">
+    <header class="bar">
+      <div class="games" id="games" role="tablist"></div>
+      <div class="bar-info" id="gameInfo"></div>
+    </header>
+
+    <section class="view on" id="v-sorteo">
+      <div class="stage3d">
+        <div class="viewport" id="viewport"></div>
+        <div class="hud">
+          <div class="hud-row"><span class="clock" id="clock">0.00</span><span class="unit">s</span><span class="pill" id="phase">Carga</span><span class="stage-name" id="stageName"></span></div>
+          <div class="hud-sub" id="hudSub"></div>
+        </div>
+        <div class="results" id="results"></div>
+        <div class="toolbar">
+          <button class="primary" id="bNew">Nuevo sorteo</button>
+          <button id="bSame">Repetir semilla</button>
+          <label>Semilla <input type="number" id="seed" min="0" step="1"></label>
+          <button id="bPause">Pausar</button>
+          <label>Velocidad <select id="speed"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
+          <span class="sep"></span>
+          <label class="chk"><input type="checkbox" id="air" checked> Aire visible</label>
+          <span class="sep"></span>
+          <button data-cam="frente">Frente</button><button data-cam="arriba">Arriba</button><button data-cam="tubo">Tubo</button><button data-cam="riel">Riel</button>
+        </div>
+      </div>
+      <aside class="params" id="paramsPanel"></aside>
+    </section>
+
+    <section class="view" id="v-historico">
+      <div class="page">
+        <div class="page-head"><h1>Histórico de resultados</h1><p class="lead" id="histLead"></p></div>
+        <div class="toolbar flat">
+          <button class="primary" id="hSync">Descargar desde baloto.com</button>
+          <label>Páginas <input type="number" id="hPages" min="1" max="200" value="3"></label>
+          <button id="hVerify" title="Lee todos los listados oficiales y corrige lo que no coincida (guarda respaldo)">Verificar todo contra baloto.com</button>
+          <button id="hClima" title="Temperatura, humedad y presión reales a la hora de cada sorteo (Open-Meteo, ERA5)">Traer clima real</button>
+          <button id="hExcel">Importar Excel</button>
+          <button id="hFile">Importar CSV / texto</button>
+          <button id="hExport">Exportar CSV</button>
+          <button id="hClearSrc" title="Quita los sorteos agregados por el agente">Quitar los del agente</button>
+        </div>
+        <div id="dataQuality"></div>
+        <div class="split">
+          <div class="card">
+            <h3>Pegar sorteos</h3>
+            <p class="hint" id="pasteHint"></p>
+            <textarea id="hPaste" rows="8" spellcheck="false"></textarea>
+            <div class="row"><button id="hAdd">Agregar</button><span class="hint" id="hMsg"></span></div>
+          </div>
+          <div class="card log" id="syncLog"><h3>Registro de descarga</h3><div class="loglines" id="syncLines"><p class="hint">Aún no se ha descargado nada en esta sesión.</p></div></div>
+        </div>
+        <div class="tablewrap"><table class="grid" id="histTable"></table></div>
+      </div>
+    </section>
+
+    <section class="view" id="v-analisis"><div class="page" id="analysisPage"></div></section>
+    <section class="view" id="v-explorador"><div class="page" id="exPage"></div></section>
+    <section class="view" id="v-calib"><div class="page" id="calibPage"></div></section>
+    <section class="view" id="v-prediccion"><div class="page" id="predPage"></div></section>
+    <section class="view" id="v-casos"><div class="page" id="casesPage"></div></section>
+    <section class="view" id="v-backtest"><div class="page" id="btPage"></div></section>
+    <section class="view" id="v-agente"><div class="page" id="agentPage"></div></section>
+    <section class="view" id="v-config"><div class="page" id="configPage"></div></section>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

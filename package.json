@@ -1,0 +1,24 @@
+{
+  "name": "camara-sorteos-3d",
+  "version": "1.6.1",
+  "description": "",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node tests/run.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "three": "^0.169.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "^33.2.1"
+  },
+  "type": "module",
+  "productName": "C\u00e1mara de Sorteos 3D"
+}
